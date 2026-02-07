@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16
+    container_name: taskassign_db
+    restart: always
+    environment:
+      POSTGRES_USER: taskassign
+      POSTGRES_PASSWORD: taskassign
+      POSTGRES_DB: taskassign
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: taskassign_api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    env_file:
+      - .env
+
+
+volumes:
+  postgres_data:
+
